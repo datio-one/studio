@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { cn } from '@/lib/utils'
 
 const features = tableFeatures({})
 
@@ -28,11 +29,15 @@ export type DataTableColumn<TData extends RowData> =
 interface DataTableProps<TData extends RowData> {
   columns: DataTableColumn<TData>[]
   data: TData[]
+  height?: number | string
+  className?: string
 }
 
 export function DataTable<TData extends RowData>({
   columns,
   data,
+  height = 600,
+  className,
 }: DataTableProps<TData>) {
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -66,7 +71,8 @@ export function DataTable<TData extends RowData>({
   return (
     <div
       ref={containerRef}
-      className="relative h-[600px] overflow-auto rounded-md border"
+      className={cn('relative overflow-auto rounded-md border', className)}
+      style={{ height }}
     >
       <table className="w-full table-fixed border-separate border-spacing-0 text-sm">
         <TableHeader className="sticky top-0 z-10 bg-background">

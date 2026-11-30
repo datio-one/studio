@@ -1,14 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
+import { DashboardPage } from '@/components/dashboard/dashboard-page'
 
 export const Route = createFileRoute('/')({
-  component: Home,
+  component: DashboardPage,
 })
-
-function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <Button>Datio Studio</Button>
-    </div>
-  )
-}
