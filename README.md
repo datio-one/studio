@@ -47,6 +47,24 @@ Navigation, resource routing, and data views are dynamically derived from the ac
 
 The Datio API is a first-party data provider, not a mandatory dependency.
 
+### UI Components and Design Principles
+
+Datio Studio builds upon shadcn/ui and Base UI, complemented by selected open-source components from ReUI and Dice UI.
+
+The following principles guide UI development:
+
+- Free and open-source components only
+- No dependencies on commercial or proprietary UI components
+- Full ownership and customizability of component source code
+- Consistent design tokens and CSS variables
+- Replaceable branding and configurable layouts
+- Accessibility and keyboard navigation
+- Performance-oriented rendering of large datasets
+
+Studio Admin (and shadcn-admin in some cases) serve as design and interaction references. AG Grid serves as a functional reference for advanced data exploration features.
+
+These references do not constitute mandatory dependencies. All adopted components must comply with the project's open-source licensing requirements.
+
 ## Tech Stack
 
 - [TypeScript](https://www.typescriptlang.org/)
@@ -64,17 +82,20 @@ The Datio API is a first-party data provider, not a mandatory dependency.
 
 ### Work-in-Progress
 
+- [REUI](https://reui.io/)
+- [Dice UI](https://diceui.com/)
 - Studio Configuration
 - Studio Context
 - Branding and Theming
 - Configuration Loader (Build-Time / Runtime)
 - Context Provider
 - Dynamic Navigation
-- Application Shell
+- Application Shell (see https://studio-admin.arhamkhnz.com/ and https://shadcn-admin.netlify.app/ as references)
 - Generic Resource Routing
 - OpenAPI Discovery
 - Schema-driven Resource Rendering
 - Generic Runtime API Client
+- Data Explorer Features (see https://www.ag-grid.com/ as reference)
 - [TanStack DB](https://tanstack.com/db/)
 - [TanStack Store](https://tanstack.com/store/)
 - [Orval](https://orval.dev/)
@@ -215,4 +236,4 @@ The current implementation supports:
 - Configurable overscan
 - Native scrolling
 
-Virtualization has been successfully tested with 10,000 records.
+Virtualization has been stress-tested with 1,000,000 synthetic records, maintaining responsive scrolling. Browser-specific maximum layout dimensions may limit the accessible scroll range.

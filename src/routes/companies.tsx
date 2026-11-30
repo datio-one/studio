@@ -43,7 +43,7 @@ const cities = [
 ]
 
 const data: Company[] = Array.from(
-  { length: 10_000 },
+  { length: 1_000_000 },
   (_, index) => ({
     id: index + 1,
     name: `Example Company ${index + 1} GmbH`,
