@@ -1,3 +1,5 @@
+<p align="center"><a href="https://datio.one" target="_blank"><img src="https://raw.githubusercontent.com/datio-one/brand/refs/heads/main/images/datio-logo-dark-150.png" height="75px" alt="Datio Logo"></a></p>
+
 # Datio Studio
 
 Datio Studio is a web-based platform for data discovery, exploration, visualization, and analysis. It provides a unified interface for accessing structured data through the Datio API, combining interactive data tables, advanced search and filtering, charts, geospatial visualizations, and knowledge graphs.
