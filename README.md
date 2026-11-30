@@ -148,3 +148,19 @@ The planned feature set includes:
 - Row selection
 - Virtualized rendering using TanStack Virtual
 - Schema-driven column definitions based on OpenAPI specifications
+
+## TanStack Virtual
+
+Datio Studio uses TanStack Virtual for efficient rendering of large datasets within the reusable `DataTable` component.
+
+Only visible rows and a configurable number of overscan rows are rendered, keeping the DOM lightweight regardless of the total number of records.
+
+The current implementation supports:
+
+- Virtualized rows
+- Sticky table headers
+- Fixed row heights
+- Configurable overscan
+- Native scrolling
+
+Virtualization has been successfully tested with 10,000 records.

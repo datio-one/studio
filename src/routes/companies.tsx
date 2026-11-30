@@ -31,26 +31,26 @@ const columns: DataTableColumn<Company>[] = [
   },
 ]
 
-const data: Company[] = [
-  {
-    id: 1,
-    name: 'Robert Bosch GmbH',
-    city: 'Gerlingen',
-    country: 'Germany',
-  },
-  {
-    id: 2,
-    name: 'Siemens AG',
-    city: 'Munich',
-    country: 'Germany',
-  },
-  {
-    id: 3,
-    name: 'TRUMPF SE + Co. KG',
-    city: 'Ditzingen',
-    country: 'Germany',
-  },
+const cities = [
+  'Berlin',
+  'Hamburg',
+  'Munich',
+  'Stuttgart',
+  'Frankfurt',
+  'Düsseldorf',
+  'Karlsruhe',
+  'Cologne',
 ]
+
+const data: Company[] = Array.from(
+  { length: 10_000 },
+  (_, index) => ({
+    id: index + 1,
+    name: `Example Company ${index + 1} GmbH`,
+    city: cities[index % cities.length],
+    country: 'Germany',
+  }),
+)
 
 export const Route = createFileRoute('/companies')({
   component: Companies,
@@ -59,7 +59,15 @@ export const Route = createFileRoute('/companies')({
 function Companies() {
   return (
     <div className="space-y-4 p-6">
-      <h1 className="text-2xl font-semibold">Companies</h1>
+      <div>
+        <h1 className="text-2xl font-semibold">
+          Companies
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          {data.length.toLocaleString('en-US')} records
+        </p>
+      </div>
+
       <DataTable columns={columns} data={data} />
     </div>
   )
