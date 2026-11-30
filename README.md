@@ -6,6 +6,45 @@ Built as a standalone, API-driven single-page application, Datio Studio follows 
 
 While Datio Studio is built on top of [Datio API](https://github.com/datio-one/api), its architecture is designed to be API-agnostic, making it suitable for integration with any REST API that provides an [OpenAPI specification](https://openapis.org/).
 
+## Architecture
+
+Datio Studio is designed as a free and open-source (FOSS), customizable, and API-agnostic data studio. It aims to provide a reusable foundation for building independent data exploration and analytics applications without requiring modifications to the core application.
+
+The architecture is based on three complementary principles:
+
+- **Configuration-driven:** Application identity, branding, logos, colors, themes, layout, and general settings are configurable.
+- **Context-driven:** Available data sources, resources, navigation items, and views are determined by the active context rather than the entire API surface.
+- **Schema-driven:** Resource views, data tables, filters, forms, and other data representations are derived from OpenAPI specifications.
+
+### Studio Configuration
+
+The Studio Configuration defines the identity, appearance, layout, and general behavior of a Studio instance. Branding and theming are independent of the application core, allowing organizations to create their own customized Data Studio.
+
+### Studio Context
+
+The Studio Context defines the data sources, resources, navigation structure, and views available within a particular Studio instance or session.
+
+Navigation is generated from the active context rather than directly from the OpenAPI specification. This allows a Studio instance to expose selected, purchased, reserved, or otherwise authorized datasets without exposing the entire API surface.
+
+The context controls the user interface, while actual data access permissions are enforced by the underlying APIs.
+
+### Build-Time and Runtime
+
+Datio Studio aims to support both deployment and configuration models:
+
+- **Build-Time:** Generate and deploy a dedicated Studio instance with predefined configuration, branding, context, and optionally generated API clients.
+- **Runtime:** Load configurations, contexts, and API specifications dynamically without rebuilding the application.
+
+Both models share the same application core and internal configuration and context models. They can also be combined within a single Studio instance.
+
+### Application Shell
+
+The Application Shell provides a generic, configurable application framework. It is independent of specific data providers, resources, and branding.
+
+Navigation, resource routing, and data views are dynamically derived from the active Studio Context and the associated API specifications.
+
+The Datio API is a first-party data provider, not a mandatory dependency.
+
 ## Tech Stack
 
 - [TypeScript](https://www.typescriptlang.org/)
@@ -19,10 +58,18 @@ While Datio Studio is built on top of [Datio API](https://github.com/datio-one/a
 - [TanStack Router](https://tanstack.com/router/)
 - [TanStack Query](https://tanstack.com/query/)
 - [TanStack Table](https://tanstack.com/table/)
+- [TanStack Virtual](https://tanstack.com/virtual/)
 
 ### Work-in-Progress
 
-- [TanStack Virtual](https://tanstack.com/virtual/)
+- Studio Configuration
+- Studio Context
+- Branding und Theming
+- Configuration Loader (Build-Time / Runtime)
+- Context Provider
+- Dynamische Navigation
+- Application Shell
+- Generisches Resource Routing
 - [TanStack DB](https://tanstack.com/db/)
 - [TanStack Store](https://tanstack.com/store/)
 - [Orval](https://orval.dev/)
