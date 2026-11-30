@@ -65,6 +65,25 @@ Studio Admin (and shadcn-admin in some cases) serve as design and interaction re
 
 These references do not constitute mandatory dependencies. All adopted components must comply with the project's open-source licensing requirements.
 
+#### Default Branding
+
+Datio Studio uses the official [Datio Brand](https://github.com/datio-one/brand) as its default visual identity.
+
+All branding elements are replaceable through configuration without modifying the application core:
+
+- Application name and description
+- Logos for light and dark mode
+- Favicon and application icons
+- Color palette and semantic design tokens
+- Typography
+- Light and dark themes
+- Border radius and visual density
+- Layout preferences
+
+The default Datio branding is provided as a replaceable branding preset. Custom branding can be applied at build-time or runtime.
+
+All UI components consume semantic design tokens rather than hardcoded brand-specific values.
+
 ## Tech Stack
 
 - [TypeScript](https://www.typescriptlang.org/)
