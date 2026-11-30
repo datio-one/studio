@@ -66,12 +66,15 @@ The Datio API is a first-party data provider, not a mandatory dependency.
 
 - Studio Configuration
 - Studio Context
-- Branding und Theming
+- Branding and Theming
 - Configuration Loader (Build-Time / Runtime)
 - Context Provider
-- Dynamische Navigation
+- Dynamic Navigation
 - Application Shell
-- Generisches Resource Routing
+- Generic Resource Routing
+- OpenAPI Discovery
+- Schema-driven Resource Rendering
+- Generic Runtime API Client
 - [TanStack DB](https://tanstack.com/db/)
 - [TanStack Store](https://tanstack.com/store/)
 - [Orval](https://orval.dev/)
