@@ -1,6 +1,44 @@
-# React + TypeScript + Vite
+# Datio Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite + Tailwind CSS + shadcn/ui (Base UI)
+
+## Development
+
+Install dependencies:
+
+```shell
+npm install
+```
+
+Start the Vite development server:
+
+```shell
+npm run dev
+```
+
+## Laravel Herd
+
+To access Datio Studio via HTTPS, register a reverse proxy in Herd:
+
+```shell
+herd proxy studio http://127.0.0.1:5173 --secure
+```
+
+The application is available at https://studio.test.
+
+If Herd stops proxying, check the registered proxies:
+
+```shell
+herd proxies
+```
+
+If the proxy is missing, register it again.
+
+The Vite development server must be running and listening on 127.0.0.1:5173.
+
+## Setup
+
+Datio Studio uses Vite with React, TypeScript, Hot Module Replacement (HMR), and Oxlint.
 
 Currently, two official plugins are available:
 
@@ -9,11 +47,11 @@ Currently, two official plugins are available:
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The React Compiler is currently disabled due to its impact on development and build performance. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the Oxlint configuration
+## Oxlint
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Type-aware linting can be enabled by installing `tsrs` and updating `.oxlintrc.json`:
 
 ```json
 {
