@@ -180,6 +180,16 @@ herd proxies
 
 If the proxy is missing, register it again.
 
+## Laravel Forge
+
+Simply deploy Datio Studio as a HTML site in Laravel Forge. Adjust the web directory to `/dist` and enable `npm run build` for deployments. Finally change the location directive in your Nginx config: 
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+
 ## Setup
 
 Datio Studio uses Vite with React, TypeScript, Hot Module Replacement (HMR), and Oxlint.
